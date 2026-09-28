@@ -130,5 +130,16 @@
     "image": "Fashion 22.jpg",
     "prompt": "A frontal medium-full shot of a character walking towards the camera. The character is captured in mid-stride, looking slightly to the side with a neutral expression. One hand hangs naturally by the side, and a small bag is slung over the shoulder.",
     "hint": "Идет по тротуару прямо на камеру, взгляд слегка в сторону, естественная поза."
+  },
+  {
+    "name": "Fashion 23",
+    "image": "Fashion 23.jpg",
+    "prompt": "A frontal medium shot of a character standing upright and confident. Both arms hang naturally by the sides, with one hand holding a mobile phone. The posture is neutral and symmetrical. The camera is at eye level.",
+    "hint": "Фронтальный средний план, стоит прямо, руки опущены, в одной руке телефон."
+  },
+  {
+    "name": "Fashion 24",
+    "image": "Fashion 24.jpg",
+    "prompt": "Standing on stone steps, one hand holding a satchel bag while the other gently brushes hair away from her face."
   }
 ]
