@@ -84,7 +84,7 @@
   {
     "name": "Lying 17",
     "image": "Lying 17.jpg",
-    "prompt": "The camera is positioned above the woman. A high-angle shot of a woman lying on the back with her back on the floor on a soft blanket. The legs are raised and resting against the side of a bed. Both hands are placed on the chest, and the eyes are closed in a serene expression. ",
+    "prompt": "The camera is positioned above the woman. A high-angle shot of a woman lying on the back with her back on the floor on a soft blanket. The legs are raised and resting against the side of a bed. Both hands are placed on the chest, and the eyes are closed in a serene expression.",
     "hint": "Черно-белое фото, лежит на полу, ноги подняты на кровать, глаза закрыты // Не хочет на спину."
   },
   {
@@ -171,5 +171,92 @@
     "name": "Lying 32",
     "image": "Lying 32.jpg",
     "prompt": "head tilted back, lying on white pillow, arms raised above head, hands near face, profile view, eyes closed"
+  },
+  {
+    "name": "Lying 33",
+    "prompt": "lying on the back, legs spread, hands reaching up to touch the hair, exposing the vulva and chest.",
+    "hint": "Лежа на спине с разведенными ногами и руками у волос.",
+    "image": "Lying 33.jpg"
+  },
+  {
+    "name": "Lying 34",
+    "prompt": "lying on the stomach, side profile, one leg bent, hands touching the breasts, exposing the buttocks and vulva.",
+    "hint": "Лежа на животе в профиль с одной согнутой ногой.",
+    "image": "Lying 34.jpg"
+  },
+  {
+    "name": "Lying 35",
+    "prompt": "lying on the back, torso twisted, head turned away, hands reaching across the body, exposing the vulva and chest.",
+    "hint": "Лежа на спине с разворотом корпуса и головы.",
+    "image": "Lying 35.jpg"
+  },
+  {
+    "name": "Lying 36",
+    "prompt": "lying on the side, legs extended, hands reaching up to touch the hair, exposing the vulva and breasts.",
+    "hint": "Лежа на боку с вытянутыми ногами и руками у волос.",
+    "image": "Lying 36.jpg"
+  },
+  {
+    "name": "Lying 37",
+    "prompt": "lying on the back, one hand reaching down to touch the vulva, the other hand cupping a breast, legs spread.",
+    "hint": "Лежа на спине с одной рукой на вульве и другой на груди.",
+    "image": "Lying 37.jpg"
+  },
+  {
+    "name": "Lying 38",
+    "prompt": "lying on the back, hips lifted off the surface, hands holding the thighs, exposing the vulva and chest.",
+    "hint": "Лежа на спине с приподнятым тазом.",
+    "image": "Lying 38.jpg"
+  },
+  {
+    "name": "Lying 39",
+    "prompt": "lying on the stomach, legs bent upward at the knees, hands reaching back to touch the buttocks, exposing the breasts and vulva.",
+    "hint": "Лежа на животе с согнутыми в коленях ногами.",
+    "image": "Lying 39.jpg"
+  },
+  {
+    "name": "Lying 40",
+    "prompt": "lying on the stomach, hips pushed up, back deeply arched, head turned to one side, exposing the buttocks and breasts.",
+    "hint": "Лежа на животе с поднятыми бедрами и глубоким изгибом спины.",
+    "image": "Lying 40.jpg"
+  },
+  {
+    "name": "Lying 41",
+    "prompt": "lying on the side, back arched upward, hands touching the buttocks, head looking back, exposing the vulva and chest.",
+    "hint": "Лежа на боку с выраженным изгибом спины.",
+    "image": "Lying 41.jpg"
+  },
+  {
+    "name": "Lying 42",
+    "prompt": "lying on the side, body curled, one hand reaching between the legs to touch the vulva, head resting on the arm, exposing the breasts.",
+    "hint": "Лежа на боку в позе эмбриона.",
+    "image": "Lying 42.jpg"
+  },
+  {
+    "name": "Lying 43",
+    "prompt": "lying on the back, legs bent upward, hands holding the knees, chest thrusting forward, exposing the vulva.",
+    "hint": "Лежа на спине с поднятыми вверх ногами.",
+    "image": "Lying 43.jpg"
+  },
+  {
+    "name": "Lying 44",
+    "prompt": "lying flat on the back, legs spread wide, hands reaching up to touch the breasts, head tilted back, exposing the vulva.",
+    "hint": "Лежа на спине с широко разведенными ногами.",
+    "image": "Lying 44.jpg"
+  },
+  {
+    "name": "Lying 45",
+    "image": "Lying 45.jpg",
+    "prompt": "Reclining on her back, torso angled slightly toward the side, head turned away from camera and resting on the floor, one arm bent with forearm bracing against the ground near the hip, fingers relaxed and open with long pointed nails visible, legs bent at the knees with thighs raised and hips elevated off the surface, lower back arched creating a gap between torso and floor, low-angle side perspective shot emphasizing the curve of the spine and the positioning of the arm beneath the chest."
+  },
+  {
+    "name": "Lying 46",
+    "image": "Lying 46.jpg",
+    "prompt": "Seated and leaning back against a vertical surface, head tilted upward and slightly to the side, torso angled forward with an arched back, right leg bent at the knee with the thigh lifted horizontally toward the viewer, left leg extended slightly downward, both arms bent at the elbows with hands gripping the sides of the bra cups, fingers spread across the chest, captured from a three-quarter front view."
+  },
+  {
+    "name": "Lying 47",
+    "image": "Lying 47.jpg",
+    "prompt": "Reclining on the side, torso angled diagonally with an arched back and slightly lifted chest, head resting facing upward toward the left, right arm bent with the elbow propped on the floor supporting the upper body, right hand reaching across to rest delicately against the ribcage and abdomen, left leg bent at a sharp angle with the knee pointing upward and forward, side-profile perspective captured from a low three-quarter angle."
   }
 ]

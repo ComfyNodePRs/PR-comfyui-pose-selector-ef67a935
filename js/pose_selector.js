@@ -114,6 +114,63 @@ app.registerExtension({
                     };
                 }
 
+                // --- ЗАГОТОВКИ (Presets) ---
+                const datalists = {
+                    clothes: ["jacket", "t-shirt", "dress", "sweater", "hoodie", "button-down shirt", "tank top", "coat", "skirt", "jeans", "robe", "kimono"],
+                    undrwr1: ["bra", "lace bra", "sports bra", "balconette bra", "push-up bra", "bralette", "strapless bra", "bikini top", "corset", "camisole", "pasties"],
+                    undrwr2: ["panties", "lace panties", "thong", "boyshorts", "g-string", "bikini bottoms", "french knickers", "seamless panties"],
+                    undrwr3: ["garter belt", "suspender belt", "waist cincher", "harness", "body chain"],
+                    undrwr4: ["stockings", "pantyhose", "thigh-highs", "knee-high socks", "slouch socks", "fishnet stockings", "stay-ups", "ankle socks"]
+                };
+
+                // Логика Undressing Mode
+                const undressingWidget = this.widgets.find((w) => w.name === "undressing_mode");
+                const dynamicWidgets = ["clothes", "undrwr_color", "undrwr1", "undrwr2", "undrwr3", "undrwr4"];
+                
+                const manualWidgets = ["clothes", "undrwr_color", "undrwr1", "undrwr2", "undrwr3", "undrwr4"];
+                const autoWidgets = ["clothes_preset", "undrwr_color", "undrwr1_preset", "undrwr2_preset", "undrwr3_preset", "undrwr4_preset"];
+                
+                const toggleUndressing = () => {
+                    const mode = undressingWidget ? undressingWidget.value : "Disabled";
+                    
+                    for (const w of this.widgets) {
+                        if (manualWidgets.includes(w.name) || autoWidgets.includes(w.name)) {
+                            // Сохраняем методы
+                            if (w.origType === undefined) {
+                                w.origType = w.type;
+                                w.origComputeSize = w.computeSize;
+                                w.origDraw = w.draw;
+                            }
+                            
+                            let shouldShow = false;
+                            if (mode === "Auto (Presets)" && autoWidgets.includes(w.name)) shouldShow = true;
+                            if (mode === "Manual (Text)" && manualWidgets.includes(w.name)) shouldShow = true;
+                            
+                            if (shouldShow) {
+                                w.type = w.origType;
+                                w.computeSize = w.origComputeSize;
+                                w.draw = w.origDraw;
+                                if (w.inputEl) w.inputEl.style.display = "block";
+                            } else {
+                                w.type = "hidden";
+                                w.computeSize = () => [0, -4];
+                                w.draw = () => {}; 
+                                if (w.inputEl) w.inputEl.style.display = "none";
+                            }
+                        }
+                    }
+                    
+                    const currentWidth = this.size[0];
+                    const minSize = this.computeSize([currentWidth, this.size[1]]);
+                    this.setSize([currentWidth, minSize[1]]);
+                    this.setDirtyCanvas(true, true);
+                };
+
+                if (undressingWidget) {
+                    undressingWidget.callback = toggleUndressing;
+                    setTimeout(toggleUndressing, 50);
+                }
+
                 // Стилизация
                 if (templateWidget && templateWidget.inputEl) {
                     templateWidget.inputEl.readOnly = true;

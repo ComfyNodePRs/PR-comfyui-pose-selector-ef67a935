@@ -58,6 +58,18 @@ class PoseSelector:
                 "random_from_all": ("BOOLEAN", {"default": False}),
                 "sequential_selection": ("BOOLEAN", {"default": False}),
                 "seed": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff}),
+                "undressing_mode": (["Disabled", "Auto (Presets)", "Manual (Text)"], {"default": "Disabled"}),
+                "clothes": ("STRING", {"default": "jacket"}),
+                "clothes_preset": (["", "jacket", "t-shirt", "dress", "sweater", "hoodie", "button-down shirt", "tank top", "coat", "skirt", "jeans", "robe", "kimono"], {"default": "jacket"}),
+                "undrwr_color": ("STRING", {"default": ""}),
+                "undrwr1": ("STRING", {"default": "bra"}),
+                "undrwr1_preset": (["", "bra", "lace bra", "sports bra", "balconette bra", "push-up bra", "bralette", "strapless bra", "bikini top", "corset", "camisole", "pasties"], {"default": "bra"}),
+                "undrwr2": ("STRING", {"default": "panties"}),
+                "undrwr2_preset": (["", "panties", "lace panties", "thong", "boyshorts", "g-string", "bikini bottoms", "french knickers", "seamless panties"], {"default": "panties"}),
+                "undrwr3": ("STRING", {"default": "garter belt"}),
+                "undrwr3_preset": (["", "garter belt", "suspender belt", "waist cincher", "harness", "body chain"], {"default": "garter belt"}),
+                "undrwr4": ("STRING", {"default": "stockings"}),
+                "undrwr4_preset": (["", "stockings", "pantyhose", "thigh-highs", "knee-high socks", "slouch socks", "fishnet stockings", "stay-ups", "ankle socks"], {"default": "stockings"}),
                 "template": ("STRING", {"multiline": True, "default": ""}),
                 "hint": ("STRING", {"multiline": True, "default": ""}),
             },
@@ -75,7 +87,7 @@ class PoseSelector:
             return kwargs.get("seed")
         return ""
 
-    def apply_pose(self, text, category, pose_name, random_from_category=False, random_from_all=False, sequential_selection=False, seed=0, template="", hint="", unique_id=None):
+    def apply_pose(self, text, category, pose_name, random_from_category=False, random_from_all=False, sequential_selection=False, seed=0, template="", hint="", unique_id=None, **kwargs):
         import random
         # Защита от None из старых workflow
         if seed is None:
@@ -166,6 +178,41 @@ class PoseSelector:
                 selected_name = selected_pose.get("name", "")
                 selected_image = selected_pose.get("image", "")
                 selected_hint = selected_pose.get("hint", "")
+
+        # Если включен режим Undressing, заменяем переменные одежды в выбранном промпте
+        undressing_mode = kwargs.get("undressing_mode", "Disabled")
+        undrwr_color = kwargs.get("undrwr_color", "")
+        if undressing_mode != "Disabled":
+            color_prefix = undrwr_color.strip() + " " if undrwr_color.strip() else ""
+            
+            # В зависимости от режима, выбираем, из каких полей брать данные
+            c_val = kwargs.get("clothes_preset", "") if undressing_mode == "Auto (Presets)" else kwargs.get("clothes", "")
+            u1_val = kwargs.get("undrwr1_preset", "") if undressing_mode == "Auto (Presets)" else kwargs.get("undrwr1", "")
+            u2_val = kwargs.get("undrwr2_preset", "") if undressing_mode == "Auto (Presets)" else kwargs.get("undrwr2", "")
+            u3_val = kwargs.get("undrwr3_preset", "") if undressing_mode == "Auto (Presets)" else kwargs.get("undrwr3", "")
+            u4_val = kwargs.get("undrwr4_preset", "") if undressing_mode == "Auto (Presets)" else kwargs.get("undrwr4", "")
+
+            replacements = {
+                "{CLOTHES}": c_val,
+                "{UNDRWR1}": (color_prefix + u1_val).strip() if u1_val.strip() else "",
+                "{UNDRWR2}": (color_prefix + u2_val).strip() if u2_val.strip() else "",
+                "{UNDRWR3}": (color_prefix + u3_val).strip() if u3_val.strip() else "",
+                "{UNDRWR4}": (color_prefix + u4_val).strip() if u4_val.strip() else "",
+            }
+            for tag, val in replacements.items():
+                if val:
+                    selected_prompt = selected_prompt.replace(tag, val)
+                else:
+                    # Если значение пустое, удаляем сам тег
+                    selected_prompt = selected_prompt.replace(tag, "")
+            
+            # Очистка мусора (двойные запятые, лишние пробелы перед точками или запятыми)
+            selected_prompt = re.sub(r',\s*,', ',', selected_prompt)
+            selected_prompt = re.sub(r',\s*\.', '.', selected_prompt)
+            selected_prompt = re.sub(r'\s+', ' ', selected_prompt).strip()
+            # Удаляем висячую запятую в конце, если осталась
+            if selected_prompt.endswith(','):
+                selected_prompt = selected_prompt[:-1]
         
         # Отправляем сообщение на фронтенд для обновления UI именно этой ноды
         PromptServer.instance.send_sync("pose_selector_update", {
